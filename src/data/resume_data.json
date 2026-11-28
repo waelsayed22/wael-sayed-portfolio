@@ -1,0 +1,219 @@
+{
+  "identity": {
+    "name": "Wael Sayed",
+    "headline": "Vibe Coding Developer • Excel & Data Analyst • Health Inspector • Arabic / English (C1)",
+    "location": "Beni Suef, Egypt",
+    "email": "Waelsayed022@gmail.com",
+    "phone": "",
+    "linkedin": "https://www.linkedin.com/in/wael-sayed-dev/",
+    "github": "https://github.com/waelsayed22",
+    "photoFree": true
+  },
+  "summaries": {
+    "alignerr": "I work across public health data operations (2019–Present), AI-assisted web development, Microsoft Excel analysis, and bilingual Arabic/English writing. I spend a lot of time working directly with Large Language Models—writing clear prompts, testing outputs, spotting factual or logic mistakes, and shipping working web tools with React and TypeScript. Native Arabic speaker with C1 English.",
+    "corporate": "Health Inspector (2019–Present) with prior HR experience (2017–2019) and 10 years of independent work in Excel reporting, data cleanup, and digital tools. I built custom tracking apps for real field problems—such as monitoring vaccine stock, batch expiry dates, and coverage ratios—so teams spend less time fixing manual spreadsheets. Cisco Cybersecurity certified (2023), fluent in Arabic and C1 English.",
+    "tech": "I build practical web apps and offline-ready PWAs using AI-assisted workflows ('Vibe Coding'), React, TypeScript, Vite, Tailwind CSS, and Firebase. Over the past year I have shipped 20+ live tools on Vercel—ranging from immunization stock tracking and PC hardware diagnostics to interactive German study apps—backed by strong Excel data skills and Adobe Photoshop.",
+    "creative": "Bilingual writer (Native Arabic, C1 English) and independent web creator since 2016. I write clear educational materials, short-form copy, and structured AI prompts, and pair them with clean web interfaces and Photoshop visuals across the language-learning and community apps I build."
+  },
+  "languages": [
+    { "name": "Arabic", "level": "Native", "notes": "Native speaker, writer, and editor" },
+    { "name": "English", "level": "C1 (Fluent)", "notes": "Strong technical, analytical, and creative writing" }
+  ],
+  "education": [
+    {
+      "institution": "Health Technical Institute",
+      "degree": "Health Inspector Diploma",
+      "year": "2016",
+      "location": "Egypt"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Introduction to Cybersecurity",
+      "issuer": "Cisco Networking Academy",
+      "year": "2023"
+    },
+    {
+      "title": "Large Language Models (LLMs) & Prompt Workflows",
+      "issuer": "Hands-on Applied Practice",
+      "year": "2023 – Present"
+    },
+    {
+      "title": "Microsoft Excel — Formulas, PivotTables & Reporting",
+      "issuer": "Applied Professional Experience",
+      "year": "2016 – Present"
+    },
+    {
+      "title": "Adobe Photoshop — Visual Assets & Editing",
+      "issuer": "Applied Professional Experience",
+      "year": "2016 – Present"
+    }
+  ],
+  "skillGroups": [
+    {
+      "category": "AI & LLM Work",
+      "skills": [
+        "Large Language Models (LLMs)",
+        "Prompt Writing & Debugging",
+        "Vibe Coding",
+        "Response Evaluation & Fact-Checking",
+        "Arabic / English Bilingual QA"
+      ]
+    },
+    {
+      "category": "Excel & Data",
+      "skills": [
+        "Microsoft Excel (Formulas, PivotTables, Lookups)",
+        "Data Cleaning & Validation",
+        "Stock & Coverage Tracking",
+        "Summary Dashboards",
+        "ExcelJS / SheetJS Exports"
+      ]
+    },
+    {
+      "category": "Web & Tools",
+      "skills": [
+        "React 18 / 19",
+        "TypeScript",
+        "Vite & Tailwind CSS",
+        "HTML5 / CSS3",
+        "Firebase / Firestore",
+        "IndexedDB (Dexie)",
+        "Offline PWAs",
+        "Vercel",
+        "Python & Node.js Scripts"
+      ]
+    },
+    {
+      "category": "Operations & Creative",
+      "skills": [
+        "Public Health Inspection",
+        "HR Screening & Scheduling",
+        "Creative & Clear Writing",
+        "Adobe Photoshop",
+        "Cybersecurity Basics (Cisco)"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Health Inspector",
+      "organization": "Public Health Services",
+      "location": "Beni Suef, Egypt",
+      "period": "2019 – Present",
+      "tracks": ["alignerr", "corporate", "tech", "creative"],
+      "bullets": [
+        "Run routine health inspections, field compliance checks, and cold-chain vaccine stock audits.",
+        "Track vaccination coverage numbers, batch expiry dates, and daily consumption to help prevent shortages or waste.",
+        "Built Measles Stock Manager (React, TypeScript, ExcelJS, Firebase) to replace manual logs with QR scanning and clean Excel/PDF reports."
+      ]
+    },
+    {
+      "role": "Independent Vibe Coder, Data Analyst & Creative Writer",
+      "organization": "Freelance / Independent",
+      "location": "Remote / Egypt",
+      "period": "2016 – Present",
+      "tracks": ["alignerr", "corporate", "tech", "creative"],
+      "bullets": [
+        "Build and deploy React, TypeScript, Firebase, and PWA web apps on Vercel using AI-assisted coding and manual debugging.",
+        "Create custom Microsoft Excel workbooks for data cleanup, reconciliation, dynamic formulas, and reporting.",
+        "Write Arabic and English creative copy, structured study lessons, and visual graphics in Adobe Photoshop."
+      ]
+    },
+    {
+      "role": "Human Resources (HR) Specialist",
+      "organization": "Independent / HR Operations",
+      "location": "Egypt",
+      "period": "2017 – 2019",
+      "tracks": ["alignerr", "corporate", "creative"],
+      "bullets": [
+        "Handled candidate screening, interview scheduling, onboarding paperwork, and staff file organization.",
+        "Maintained Excel attendance, shift schedules, and employee tracking sheets.",
+        "Wrote clear internal notices, job descriptions, and staff guidelines in Arabic and English."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "measles-stock-manager",
+      "name": "Measles Stock Manager",
+      "category": "Healthcare & Data",
+      "url": "https://measles-stock-manager.vercel.app",
+      "stack": ["React 18", "TypeScript", "Dexie", "Firebase", "Chart.js", "ExcelJS", "jsPDF"],
+      "summary": "Arabic/English offline PWA for tracking immunization vaccine stock, batch expiry dates, consumption charts, QR scans, and Excel/PDF campaign reports.",
+      "featuredInResume": true
+    },
+    {
+      "id": "davy-drivers-command-center",
+      "name": "DAVY — Drivers & Deep PC Command Center",
+      "category": "Systems & Tooling",
+      "url": "https://davy-drivers-command-center.vercel.app",
+      "stack": ["React 19", "TypeScript", "Tailwind CSS v4", "Vite", "Node.js"],
+      "summary": "PC hardware inspector and driver lookup tool with motherboard/BIOS info, system health checks, and a packaged Windows .exe build.",
+      "featuredInResume": true
+    },
+    {
+      "id": "swiss-army-knife-deutsch",
+      "name": "Swiss Army Knife — All Round Deutsch",
+      "category": "EdTech & Bilingual",
+      "url": "https://swiss-army-knife-deutsch.vercel.app",
+      "stack": ["React 19", "TypeScript", "Zod", "PWA", "Python"],
+      "summary": "A1–C2 German grammar study app with 65 rules, 300+ practice questions, and printable German/Arabic DOCX and PDF booklets.",
+      "featuredInResume": true
+    },
+    {
+      "id": "wall-of-thoughts",
+      "name": "Wall of Thoughts",
+      "category": "Creative & Social",
+      "url": "https://wall-of-thoughts-topaz.vercel.app",
+      "stack": ["React 19", "TypeScript", "Firebase Firestore", "Tailwind CSS", "XLSX"],
+      "summary": "Bilingual community board for sharing notes and reflections, complete with Firestore rules, shareable image cards, and Excel export.",
+      "featuredInResume": true
+    },
+    {
+      "id": "echtdeutsch",
+      "name": "EchtDeutsch (Deutsch Daily)",
+      "category": "EdTech & Bilingual",
+      "url": "https://echtdeutsch.vercel.app",
+      "stack": ["Web App", "Interactive Lessons", "Vercel"],
+      "summary": "Daily German practice app focused on short reading, real-life usage, and steady vocabulary review.",
+      "featuredInResume": true
+    },
+    {
+      "id": "trail-mark",
+      "name": "Trailmark Complete",
+      "category": "Productivity PWA",
+      "url": "https://trailmarkxx.vercel.app",
+      "stack": ["React 18", "TypeScript", "Vite", "PWA"],
+      "summary": "Offline-ready bookmark and reading progress tracker built so you never lose your place across books or guides.",
+      "featuredInResume": true
+    },
+    {
+      "id": "deutsch-lesen",
+      "name": "Deutsch Lesen",
+      "category": "EdTech & Bilingual",
+      "url": "https://deutsch-lesen.vercel.app",
+      "stack": ["Web Reader", "Responsive UI", "Vercel"],
+      "summary": "Clean German reading companion built for short-story practice and everyday vocabulary.",
+      "featuredInResume": false
+    },
+    {
+      "id": "de-nationaliten",
+      "name": "Nationalitäten Trainer Pro",
+      "category": "EdTech & Bilingual",
+      "url": "https://de-nationaliten.vercel.app",
+      "stack": ["Interactive Trainer", "Web App", "Vercel"],
+      "summary": "Focused trainer for German country names, nationalities, and noun gender endings.",
+      "featuredInResume": false
+    },
+    {
+      "id": "adjektivdeklination",
+      "name": "Adjektivdeklination Meister A2",
+      "category": "EdTech & Bilingual",
+      "url": "https://adjektivdeklination.vercel.app",
+      "stack": ["Vite", "PWA", "Arabic–German"],
+      "summary": "Bilingual Arabic–German A2 adjective ending trainer with offline PWA support and quick drills.",
+      "featuredInResume": true
+    }
+  ]
+}

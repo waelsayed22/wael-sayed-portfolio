@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light dark;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-mono: 'Cascadia Code', Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.1);
+  --shadow-sheet: 0 18px 50px rgba(15, 23, 42, 0.12);
+
+  /* Light Mode Tokens */
+  --bg-page: #f4f7fb;
+  --bg-gradient: radial-gradient(circle at top start, rgba(15, 118, 110, 0.12), transparent 45%),
+                 radial-gradient(circle at bottom end, rgba(67, 56, 202, 0.1), transparent 45%);
+  --bg-surface: rgba(255, 255, 255, 0.82);
+  --bg-surface-solid: #ffffff;
+  --bg-muted: rgba(241, 245, 249, 0.9);
+  --border-subtle: rgba(148, 163, 184, 0.3);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.11);
+  --accent-contrast: #ffffff;
+
+  --success: #047857;
+  --warning: #b45309;
+  --danger: #b91c1c;
+}
+
+:root[data-theme='dark'] {
+  --bg-page: #0b1120;
+  --bg-gradient: radial-gradient(circle at top start, rgba(20, 184, 166, 0.14), transparent 45%),
+                 radial-gradient(circle at bottom end, rgba(99, 102, 241, 0.14), transparent 45%);
+  --bg-surface: rgba(15, 23, 42, 0.78);
+  --bg-surface-solid: #111827;
+  --bg-muted: rgba(30, 41, 59, 0.85);
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-contrast: #042f2e;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 20px 55px rgba(0, 0, 0, 0.55);
+}

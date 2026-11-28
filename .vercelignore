@@ -1,0 +1,8 @@
+private/
+private/DOSSIER.md
+node_modules/
+scripts/
+output/
+docs/
+run.bat
+*.py

@@ -1,0 +1,49 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  :root[data-theme='dark'] {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+  }
+
+  .no-print,
+  .topbar,
+  .control-bar,
+  .site-footer,
+  .modal-backdrop,
+  .toast-stack {
+    display: none !important;
+  }
+
+  .container,
+  .main-content {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .resume-sheet * {
+    color: inherit;
+  }
+
+  .sheet-heading,
+  .sheet-name,
+  .exp-period {
+    color: #111827 !important;
+    border-color: #111827 !important;
+  }
+}

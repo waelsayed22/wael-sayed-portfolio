@@ -1,0 +1,194 @@
+/* Multi-style Resume Paper Themes */
+.resume-sheet {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sheet);
+  padding: clamp(1.2rem, 3.2vw, 2.5rem);
+  min-width: 0;
+  color: var(--text-primary);
+  line-height: 1.62;
+}
+
+.resume-sheet[data-resume-style='ats'] {
+  --sheet-accent: #111827;
+  --sheet-muted: #4b5563;
+  --sheet-tint: #f3f4f6;
+  font-family: var(--font-sans);
+}
+
+:root[data-theme='dark'] .resume-sheet[data-resume-style='ats'] {
+  --sheet-accent: #e5e7eb;
+  --sheet-muted: #9ca3af;
+  --sheet-tint: #1f2937;
+}
+
+.resume-sheet[data-resume-style='corporate'] {
+  --sheet-accent: #1e3a5f;
+  --sheet-muted: #475569;
+  --sheet-tint: #eff6ff;
+  font-family: var(--font-serif);
+}
+
+:root[data-theme='dark'] .resume-sheet[data-resume-style='corporate'] {
+  --sheet-accent: #60a5fa;
+  --sheet-muted: #94a3b8;
+  --sheet-tint: rgba(30, 58, 95, 0.35);
+}
+
+.resume-sheet[data-resume-style='tech'] {
+  --sheet-accent: #0f766e;
+  --sheet-muted: #334155;
+  --sheet-tint: rgba(15, 118, 110, 0.08);
+  font-family: var(--font-sans);
+}
+
+:root[data-theme='dark'] .resume-sheet[data-resume-style='tech'] {
+  --sheet-accent: #2dd4bf;
+  --sheet-muted: #94a3b8;
+  --sheet-tint: rgba(45, 212, 191, 0.12);
+}
+
+.resume-sheet[data-resume-style='creative'] {
+  --sheet-accent: #4338ca;
+  --sheet-muted: #4b5563;
+  --sheet-tint: rgba(67, 56, 202, 0.09);
+  font-family: var(--font-sans);
+}
+
+:root[data-theme='dark'] .resume-sheet[data-resume-style='creative'] {
+  --sheet-accent: #818cf8;
+  --sheet-muted: #a5b4fc;
+  --sheet-tint: rgba(99, 102, 241, 0.16);
+}
+
+.sheet-header {
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--sheet-accent);
+  margin-bottom: 1.25rem;
+}
+
+.resume-sheet[data-resume-style='corporate'] .sheet-header,
+.resume-sheet[data-resume-style='creative'] .sheet-header {
+  text-align: center;
+}
+
+.resume-sheet[data-resume-style='tech'] .sheet-header {
+  background: var(--sheet-tint);
+  padding: 1.1rem 1.25rem;
+  border-bottom: none;
+  border-inline-start: 4px solid var(--sheet-accent);
+  border-radius: var(--radius-sm);
+}
+
+.sheet-name {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--sheet-accent);
+  letter-spacing: -0.02em;
+}
+
+.sheet-subtitle {
+  margin: 0.3rem 0 0.65rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--sheet-muted);
+}
+
+.sheet-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  font-size: 0.88rem;
+}
+
+.resume-sheet[data-resume-style='corporate'] .sheet-contacts,
+.resume-sheet[data-resume-style='creative'] .sheet-contacts {
+  justify-content: center;
+}
+
+.sheet-contacts a {
+  color: var(--sheet-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.sheet-contacts a:hover {
+  text-decoration: underline;
+}
+
+.sheet-section {
+  margin-top: 1.25rem;
+}
+
+.sheet-heading {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sheet-accent);
+  border-bottom: 1.5px solid var(--sheet-accent);
+  padding-bottom: 0.25rem;
+}
+
+.skills-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.75rem;
+}
+
+.skill-box {
+  background: var(--sheet-tint);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+}
+
+.skill-box-title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--sheet-accent);
+  margin-bottom: 0.4rem;
+}
+
+.exp-entry {
+  margin-bottom: 1rem;
+  break-inside: avoid;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.exp-role {
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.exp-period {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--sheet-accent);
+}
+
+.exp-org {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--sheet-muted);
+  margin-bottom: 0.35rem;
+}
+
+.sheet-list {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.2rem;
+}
+
+.sheet-list li {
+  margin-bottom: 0.3rem;
+}

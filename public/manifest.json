@@ -1,0 +1,34 @@
+{
+  "name": "Wael Sayed — Resume & Portfolio Hub",
+  "short_name": "Wael Sayed CV",
+  "description": "Multi-style interactive resume, live project portfolio, and ATS-ready DOCX/PDF download hub.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Interactive Resume",
+      "short_name": "Resume",
+      "url": "/?tab=resume"
+    },
+    {
+      "name": "Projects Portfolio",
+      "short_name": "Projects",
+      "url": "/?tab=projects"
+    },
+    {
+      "name": "Download DOCX & PDF",
+      "short_name": "Downloads",
+      "url": "/?tab=downloads"
+    }
+  ]
+}

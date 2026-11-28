@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Polyglot 90-Day Study Plan Generator &amp; Resource Vault</title>
+<style>
+  :root {
+    --bg: #f6f4ff;
+    --card: #ffffff;
+    --border: #ddd6fe;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #5b21b6;
+    --accent-soft: #ede9fe;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1021;
+    --card: #171932;
+    --border: #2e2a5c;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.16);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; overflow-x: clip;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 1.25rem; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .btn {
+    min-height: 44px; padding: 0.55rem 1rem; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-weight: 600; cursor: pointer; font-size: 0.9rem; touch-action: manipulation;
+  }
+  .btn-primary { background: var(--accent); color: #ffffff; border-color: transparent; }
+  :root[data-theme="dark"] .btn-primary { color: #1e1b4b; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; min-width: 0; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+  label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
+  select, input {
+    width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 16px;
+  }
+  .split-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin-block: 0.65rem; background: var(--accent-soft); }
+  .split-seg { height: 100%; }
+  .phase-card { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; margin-bottom: 0.75rem; background: var(--card); }
+  .tag { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 700; }
+  .res-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .res-item:last-child { border-bottom: none; }
+  a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #ffffff !important; color: #0f172a !important; }
+    .grid { display: block; }
+    .card, .phase-card { border-color: #cbd5e1 !important; box-shadow: none !important; margin-bottom: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar no-print">
+    <div>
+      <h1 style="margin:0;font-size:1.3rem;">Polyglot 90-Day Study Plan Generator</h1>
+      <span style="color:var(--muted);font-size:0.88rem;">Build a realistic, motivating 12-week language routine with curated free resources &amp; focus timer.</span>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <button type="button" class="btn" id="themeBtn">Toggle Theme</button>
+      <button type="button" class="btn" id="exportMdBtn">Download Plan (.md)</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Left Controls + Timer -->
+    <div style="display:grid;gap:1.25rem;" class="no-print">
+      <section class="card" aria-label="Study Plan Settings">
+        <h2 style="margin:0 0 0.85rem;font-size:1.1rem;">1. Customize Your 90-Day Plan</h2>
+        <div class="form-grid">
+          <div>
+            <label for="langSelect">Target Language</label>
+            <select id="langSelect">
+              <option value="German">German</option>
+              <option value="English">English</option>
+              <option value="Arabic">Arabic</option>
+              <option value="Spanish">Spanish</option>
+              <option value="French">French</option>
+              <option value="Japanese">Japanese</option>
+            </select>
+          </div>
+          <div>
+            <label for="levelSelect">Current -> Goal Level</label>
+            <select id="levelSelect">
+              <option value="A0-A2">Beginner (0 -> A2)</option>
+              <option value="A2-B1">Elementary (A2 -> B1)</option>
+              <option value="B1-B2">Intermediate (B1 -> B2)</option>
+              <option value="B2-C1">Upper-Int (B2 -> C1)</option>
+            </select>
+          </div>
+          <div>
+            <label for="minsSelect">Daily Time Budget</label>
+            <select id="minsSelect">
+              <option value="15">15 min / day (Busy)</option>
+              <option value="30" selected>30 min / day (Steady)</option>
+              <option value="45">45 min / day (Focused)</option>
+              <option value="60">60 min / day (Deep)</option>
+              <option value="90">90 min / day (Intensive)</option>
+            </select>
+          </div>
+          <div>
+            <label for="goalSelect">Main Focus</label>
+            <select id="goalSelect">
+              <option value="Conversation">Conversation &amp; Travel</option>
+              <option value="Career">Career &amp; Remote Work</option>
+              <option value="Reading">Books, Media &amp; Culture</option>
+              <option value="Exam">CEFR / Certificate Exam</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Immersion Focus Timer">
+        <h2 style="margin:0 0 0.45rem;font-size:1.1rem;">2. Daily Focus Timer</h2>
+        <p style="margin:0 0 0.75rem;color:var(--muted);font-size:0.88rem;">Run a calm 20-minute immersion sprint without checking the clock.</p>
+        <div style="font-size:2.4rem;font-weight:800;color:var(--accent);letter-spacing:0.03em;" id="timerDisplay">20:00</div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+          <button type="button" class="btn btn-primary" id="startTimerBtn">Start</button>
+          <button type="button" class="btn" id="pauseTimerBtn">Pause</button>
+          <button type="button" class="btn" id="resetTimerBtn">Reset</button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Curated Language Resources">
+        <h2 style="margin:0 0 0.5rem;font-size:1.1rem;">3. Best Free Resources for <span id="resLangLabel">German</span></h2>
+        <div id="resourcesList"></div>
+      </section>
+    </div>
+
+    <!-- Generated Plan Output -->
+    <section class="card" aria-label="Generated 12-Week Study Plan">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
+        <h2 style="margin:0;font-size:1.25rem;" id="planTitle">Your 90-Day German Plan (A0 -> A2)</h2>
+        <span class="tag" id="planHoursTag">45 hrs / 90 days</span>
+      </div>
+      <p style="color:var(--muted);margin:0.4rem 0 0.9rem;font-size:0.92rem;" id="planSubtitle"></p>
+
+      <div style="margin-bottom:1.1rem;">
+        <strong style="font-size:0.9rem;">Daily Routine Breakdown (<span id="dailyMinsLabel">30</span> min/day)</strong>
+        <div class="split-bar" id="splitBar"></div>
+        <div id="splitLegend" style="display:flex;flex-wrap:wrap;gap:0.65rem 1rem;font-size:0.85rem;"></div>
+      </div>
+
+      <h3 style="margin:1rem 0 0.6rem;font-size:1rem;">12-Week Phased Roadmap</h3>
+      <div id="phasesContainer"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const RESOURCES = {
+    German: [
+      { name: 'DW Nicos Weg (A1–B1)', note: 'Free video course + exercises', url: 'https://learngerman.dw.com' },
+      { name: 'Easy German', note: 'Real street interviews with dual subtitles', url: 'https://www.easygerman.org' },
+      { name: 'Deutsch Lesen', note: 'Short-story reading & comprehension', url: 'https://deutsch-lesen.vercel.app' },
+      { name: 'Anki + Forvo', note: 'Sentence flashcards & native audio', url: 'https://forvo.com' }
+    ],
+    English: [
+      { name: 'BBC Learning English', note: '6-Minute English, grammar & news', url: 'https://www.bbc.co.uk/learningenglish' },
+      { name: 'YouGlish', note: 'Hear any word in natural YouTube clips', url: 'https://youglish.com' },
+      { name: 'Tatoeba', note: 'Real example sentences', url: 'https://tatoeba.org' }
+    ],
+    Arabic: [
+      { name: 'Al Jazeera Learning Arabic', note: 'Vowelized MSA articles & quizzes', url: 'https://learning.aljazeera.net' },
+      { name: 'Playaling', note: 'Subtitled real-world MSA & dialect clips', url: 'https://playaling.com' },
+      { name: 'Forvo Arabic', note: 'Native pronunciation checks', url: 'https://forvo.com' }
+    ],
+    Spanish: [
+      { name: 'Dreaming Spanish', note: 'Comprehensible input videos A1–C1', url: 'https://www.dreamingspanish.com' },
+      { name: 'Radio Ambulante', note: 'Storytelling audio + Spanish transcripts', url: 'https://radioambulante.org' },
+      { name: 'SpanishDict', note: 'Verb drills & natural examples', url: 'https://www.spanishdict.com' }
+    ],
+    French: [
+      { name: 'TV5MONDE Apprendre', note: 'Interactive news & video tasks', url: 'https://apprendre.tv5monde.com' },
+      { name: 'InnerFrench Podcast', note: 'Clear intermediate spoken French', url: 'https://innerfrench.com' },
+      { name: 'Forvo French', note: 'Native pronunciation checks', url: 'https://forvo.com' }
+    ],
+    Japanese: [
+      { name: "Tae Kim's Grammar Guide", note: 'Clear step-by-step Japanese grammar', url: 'https://guidetojapanese.org' },
+      { name: 'NHK World Easy Japanese', note: 'Audio lessons & simple news', url: 'https://www3.nhk.or.jp/nhkworld/en/learnjapanese/' },
+      { name: 'Jisho.org', note: 'Fast kanji & example sentence lookup', url: 'https://jisho.org' }
+    ]
+  };
+
+  const SPLITS = {
+    Conversation: [
+      { label: 'Listening & Audio', pct: 35, color: '#5b21b6' },
+      { label: 'Speaking & Shadowing', pct: 30, color: '#0f766e' },
+      { label: 'Active Vocab (SRS)', pct: 25, color: '#2563eb' },
+      { label: 'Reading / Notes', pct: 10, color: '#d97706' }
+    ],
+    Career: [
+      { label: 'Reading & Domain Terms', pct: 30, color: '#5b21b6' },
+      { label: 'Speaking & Clarity', pct: 25, color: '#0f766e' },
+      { label: 'Writing & Emails', pct: 25, color: '#2563eb' },
+      { label: 'Listening', pct: 20, color: '#d97706' }
+    ],
+    Reading: [
+      { label: 'Graded / Real Reading', pct: 45, color: '#5b21b6' },
+      { label: 'Audio + Transcripts', pct: 25, color: '#0f766e' },
+      { label: 'Sentence Vault (SRS)', pct: 20, color: '#2563eb' },
+      { label: 'Short Summaries', pct: 10, color: '#d97706' }
+    ],
+    Exam: [
+      { label: 'Past Papers & Tasks', pct: 30, color: '#5b21b6' },
+      { label: 'Listening & Reading', pct: 30, color: '#0f766e' },
+      { label: 'Timed Writing / Speaking', pct: 25, color: '#2563eb' },
+      { label: 'Grammar & Vocab Fixes', pct: 15, color: '#d97706' }
+    ]
+  };
+
+  const el = (id) => document.getElementById(id);
+
+  function buildPhases(lang, level, goal, mins) {
+    const weeklyHrs = ((mins * 7) / 60).toFixed(1);
+    return [
+      {
+        weeks: 'Weeks 1–3 • Sound & Rhythm',
+        milestone: `Build a stress-free ${mins}-minute daily habit in ${lang} (${weeklyHrs} hrs/week).`,
+        actions: [
+          'Train your ear on slow, clear native audio with matching transcripts.',
+          'Collect 100–150 high-frequency phrases you would actually say in real life.',
+          'Shadow 2 minutes of native audio aloud each day for clean rhythm.'
+        ]
+      },
+      {
+        weeks: 'Weeks 4–6 • Core Momentum',
+        milestone: `Move from translating word-by-word toward recognizing full ${level} patterns.`,
+        actions: [
+          `Focus on ${goal.toLowerCase()} topics (work, daily life, stories, or exam themes).`,
+          'Write 4–6 short natural sentences every other day and review corrections.',
+          'Re-listen to Week 1–2 clips and notice how effortless they now sound.'
+        ]
+      },
+      {
+        weeks: 'Weeks 7–9 • Comprehensible Immersion',
+        milestone: 'Read and listen to longer native content without reaching for a dictionary every line.',
+        actions: [
+          'Read 1 graded story or short article every two days, saving only useful sentences.',
+          'Practice 3-minute solo monologues summarizing what you read or watched.',
+          'Do a mid-point review of your top 5 recurring grammar slip-ups.'
+        ]
+      },
+      {
+        weeks: 'Weeks 10–12 • Real-World Confidence',
+        milestone: `Put your ${lang} into real action and measure 90-day progress.`,
+        actions: [
+          'Hold short live exchanges, voice notes, or timed mock tasks twice a week.',
+          'Turn passive vocabulary into active speech by reusing 10 saved phrases weekly.',
+          'Record a 5-minute reflection in ' + lang + ' and compare it with Week 1!'
+        ]
+      }
+    ];
+  }
+
+  let latestMarkdown = '';
+
+  function render() {
+    const lang = el('langSelect').value;
+    const level = el('levelSelect').value;
+    const mins = Number(el('minsSelect').value);
+    const goal = el('goalSelect').value;
+
+    const totalHours = Math.round((mins * 90) / 60);
+    el('planTitle').textContent = `Your 90-Day ${lang} Plan (${level.replace('-', ' -> ')})`;
+    el('planHoursTag').textContent = `${totalHours} hrs / 90 days`;
+    el('planSubtitle').textContent = `Tailored for ${mins} minutes/day focused on ${goal}.`;
+    el('dailyMinsLabel').textContent = String(mins);
+    el('resLangLabel').textContent = lang;
+
+    const split = SPLITS[goal] || SPLITS.Conversation;
+    const bar = el('splitBar');
+    const legend = el('splitLegend');
+    bar.innerHTML = '';
+    legend.innerHTML = '';
+    split.forEach((s) => {
+      const seg = document.createElement('div');
+      seg.className = 'split-seg';
+      seg.style.width = s.pct + '%';
+      seg.style.background = s.color;
+      bar.appendChild(seg);
+
+      const m = Math.max(1, Math.round((mins * s.pct) / 100));
+      const item = document.createElement('span');
+      item.innerHTML = `<strong style="color:${s.color}">●</strong> ${s.label}: <strong>${m} min</strong> (${s.pct}%)`;
+      legend.appendChild(item);
+    });
+
+    const phases = buildPhases(lang, level, goal, mins);
+    const cont = el('phasesContainer');
+    cont.innerHTML = '';
+    let md = `# 90-Day ${lang} Study Plan (${level.replace('-', ' -> ')})\nDaily Budget: ${mins} min/day (${totalHours} hours total) | Focus: ${goal}\n\n`;
+
+    phases.forEach((p) => {
+      const card = document.createElement('div');
+      card.className = 'phase-card';
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.4rem;">
+          <strong style="color:var(--accent);">${p.weeks}</strong>
+        </div>
+        <div style="font-size:0.92rem;font-weight:600;margin:0.25rem 0 0.45rem;">${p.milestone}</div>
+        <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;color:var(--muted);">
+          ${p.actions.map((a) => `<li>${a}</li>`).join('')}
+        </ul>
+      `;
+      cont.appendChild(card);
+      md += `## ${p.weeks}\n${p.milestone}\n` + p.actions.map((a) => `- ${a}`).join('\n') + '\n\n';
+    });
+    latestMarkdown = md;
+
+    const resList = el('resourcesList');
+    resList.innerHTML = '';
+    (RESOURCES[lang] || RESOURCES.German).forEach((r) => {
+      const row = document.createElement('div');
+      row.className = 'res-item';
+      row.innerHTML = `<div><strong>${r.name}</strong><div style="font-size:0.84rem;color:var(--muted);">${r.note}</div></div><a href="${r.url}" target="_blank" rel="noopener noreferrer">Open -></a>`;
+      resList.appendChild(row);
+    });
+  }
+
+  ['langSelect', 'levelSelect', 'minsSelect', 'goalSelect'].forEach((id) => {
+    el(id).addEventListener('change', render);
+  });
+
+  el('themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+  });
+
+  el('exportMdBtn').addEventListener('click', () => {
+    const blob = new Blob([latestMarkdown], { type: 'text/markdown' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `90-day-${el('langSelect').value.toLowerCase()}-study-plan.md`;
+    a.click();
+  });
+
+  // Pomodoro Timer
+  let secsLeft = 20 * 60;
+  let timerId = null;
+  function updateTimer() {
+    const mm = String(Math.floor(secsLeft / 60)).padStart(2, '0');
+    const ss = String(secsLeft % 60).padStart(2, '0');
+    el('timerDisplay').textContent = `${mm}:${ss}`;
+  }
+  el('startTimerBtn').addEventListener('click', () => {
+    if (timerId) return;
+    timerId = setInterval(() => {
+      if (secsLeft > 0) { secsLeft -= 1; updateTimer(); }
+      else { clearInterval(timerId); timerId = null; }
+    }, 1000);
+  });
+  el('pauseTimerBtn').addEventListener('click', () => {
+    clearInterval(timerId); timerId = null;
+  });
+  el('resetTimerBtn').addEventListener('click', () => {
+    clearInterval(timerId); timerId = null; secsLeft = 20 * 60; updateTimer();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
